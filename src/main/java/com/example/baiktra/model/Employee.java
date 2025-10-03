@@ -3,11 +3,11 @@ package com.example.baiktra.model;
 import javax.persistence.*;
 
 @Entity
-@Table(name = "students")
+@Table(name = "employees")
 public class Employee {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int student_id;
+    private int employee_id;
 
     private String name;
     private double theory;
@@ -15,15 +15,16 @@ public class Employee {
     private String description;
     private String evaluate;
 
-    // mỗi student thuộc 1 class
+    // mỗi employee thuộc 1 class
     @ManyToOne
     @JoinColumn(name = "class_id", nullable = false)
     private Group clazz;
 
-    public Employee() {}
+    public Employee() {
+    }
 
-    public Employee(int student_id, String name, double theory, double practice, String description, String evaluate, Group clazz) {
-        this.student_id = student_id;
+    public Employee(int employee_id, String name, double theory, double practice, String description, String evaluate, Group clazz) {
+        this.employee_id = employee_id;
         this.name = name;
         this.theory = theory;
         this.practice = practice;
@@ -32,12 +33,12 @@ public class Employee {
         this.clazz = clazz;
     }
 
-    public int getStudent_id() {
-        return student_id;
+    public int getEmployee_id() {
+        return employee_id;
     }
 
-    public void setStudent_id(int student_id) {
-        this.student_id = student_id;
+    public void setEmployee_id(int employee_id) {
+        this.employee_id = employee_id;
     }
 
     public String getName() {

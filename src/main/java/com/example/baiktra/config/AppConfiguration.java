@@ -96,7 +96,7 @@ public class AppConfiguration implements WebMvcConfigurer, ApplicationContextAwa
     public DataSource dataSource() {
         DriverManagerDataSource dataSource = new DriverManagerDataSource();
         dataSource.setDriverClassName("com.mysql.cj.jdbc.Driver");
-        dataSource.setUrl("jdbc:mysql://localhost:3306/baikiemtra");
+        dataSource.setUrl("jdbc:mysql://localhost:3306/kiemTraCuoiKiBackEnd2");
         dataSource.setUsername("root");
         dataSource.setPassword("011235");
         return dataSource;

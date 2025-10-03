@@ -4,11 +4,11 @@ import javax.persistence.*;
 import java.util.List;
 
 @Entity
-@Table(name = "classes") // tên bảng
+@Table(name = "groups") // tên bảng
 public class Group {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int class_id;
+    private int group_id;
 
     private String name;
 
@@ -17,17 +17,17 @@ public class Group {
 
     public Group() {}
 
-    public Group(int class_id, String name) {
-        this.class_id = class_id;
+    public Group(int group_id, String name) {
+        this.group_id = group_id;
         this.name = name;
     }
 
-    public int getClass_id() {
-        return class_id;
+    public int getGroup_id() {
+        return group_id;
     }
 
-    public void setClass_id(int class_id) {
-        this.class_id = class_id;
+    public void setGroup_id(int group_id) {
+        this.group_id = group_id;
     }
 
     public String getName() {

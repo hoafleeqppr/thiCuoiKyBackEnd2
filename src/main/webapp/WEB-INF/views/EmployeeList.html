@@ -4,46 +4,41 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Danh sách Học viên</title>
+    <title>Danh sách Nhân viên</title>
 
 </head>
 <body>
 <div class="top-bar">
-    <h1>Danh sách học viên</h1>
+    <h1>Danh sách nhân viên</h1>
     <div class="buttons">
-        <button onclick="window.location.href='/employees'">Tải lại</button>
-        <button onclick="window.location.href='/employees/add'">Thêm học viên</button>
+        <button onclick="window.location.href='/employees'">Update</button>
+        <button onclick="window.location.href='/employees/add'">Add New</button>
+        <button onclick="window.location.href='/employees/delete'">Delete</button>
     </div>
-</div>
-
-<div class="search-form">
-    <form th:action="@{/employees/search}" method="get">
-        <input type="text" name="keyword" placeholder="Nhập tên học viên" required>
-        <button type="submit">Tìm kiếm</button>
-    </form>
 </div>
 
 <table>
     <thead>
     <tr>
-        <th>#</th>
-        <th>Tên</th>
-        <th>Chi tiết</th>
-        <th>Đánh giá</th>
+        <th>EmployeeCode</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Salary</th>
+        <th>Department</th>
         <th></th>
     </tr>
     </thead>
     <tbody>
     <tr th:each="employee : ${employees}">
-        <td th:text="${employee.student_id}"></td>
+        <td th:text="${employee.employee_id}"></td>
         <td th:text="${employee.name}"></td>
         <td th:text="${employee.description}"></td>
         <td th:text="${employee.evaluate}"></td>
         <td class="actions">
-            <a th:href="@{|/employees/detail/${employee.student_id}|}">Xem</a>
-            <a th:href="@{|/employees/edit/${employee.student_id}|}"> Sửa</a>
+            <a th:href="@{|/employees/detail/${employee.employee_id}|}">Xem</a>
+            <a th:href="@{|/employees/edit/${employee.employee_id}|}"> Sửa</a>
             <a href="javascript:void(0)"
-               th:attr="data-url=@{|/employees/delete/${employee.student_id}|}"
+               th:attr="data-url=@{|/employees/delete/${employee.employee_id}|}"
                onclick="confirmDelete(this)">Xóa</a>
         </td>
     </tr>
@@ -55,7 +50,7 @@
         let url = element.getAttribute("data-url");
 
         Swal.fire({
-            title: "Xóa học viên",
+            title: "Xóa nhân viên",
             text: "Xác nhận xóa?",
             icon: "warning",
             showCancelButton: true,

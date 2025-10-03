@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Controller
-@RequestMapping("/students")
+@RequestMapping("/employees")
 public class EmployeeController {
 
     @Autowired
@@ -23,57 +23,57 @@ public class EmployeeController {
     private GroupRepository groupRepository;
 
     @GetMapping("")
-    public String listStudents(Model model, @ModelAttribute("successMessage") String successMessage) {
-        model.addAttribute("students", employeeRepository.findLatestStudents());
-        return "student-list";
+    public String listEmployees(Model model, @ModelAttribute("successMessage") String successMessage) {
+        model.addAttribute("employees", employeeRepository.findLatestEmployees());
+        return "employee-list";
     }
 
 
     @GetMapping("/detail/{id}")
     public String viewDetail(@PathVariable int id, Model model) {
         Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Invalid student ID: " + id));
-        model.addAttribute("student", employee);
-        return "student-detail";
+                .orElseThrow(() -> new IllegalArgumentException("Invalid employee ID: " + id));
+        model.addAttribute("employee", employee);
+        return "employee-detail";
     }
 
 
     @GetMapping("/add")
     public String showAddForm(Model model) {
-        model.addAttribute("student", new Employee());
+        model.addAttribute("employee", new Employee());
         model.addAttribute("classes", groupRepository.findAll());
-        return "student-add";
+        return "employee-add";
     }
 
     @PostMapping("/save")
-    public String saveStudent(@ModelAttribute("student") Employee employee, RedirectAttributes redirectAttributes) {
+    public String saveEmployee(@ModelAttribute("employee") Employee employee, RedirectAttributes redirectAttributes) {
         employeeRepository.save(employee);
-        return "redirect:/students";
+        return "redirect:/employees";
     }
 
     @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable("id") int id, Model model) {
-        Optional<Employee> studentOpt = employeeRepository.findById(id);
-        if (studentOpt.isPresent()) {
-            model.addAttribute("student", studentOpt.get());
+        Optional<Employee> employeeOpt = employeeRepository.findById(id);
+        if (employeeOpt.isPresent()) {
+            model.addAttribute("employee", employeeOpt.get());
             model.addAttribute("classes", groupRepository.findAll());
-            return "student-edit"; // file EmployeeEdit.html
+            return "employee-edit"; // file EmployeeEdit.html
         } else {
-            return "redirect:/students";
+            return "redirect:/employees";
         }
     }
 
     @GetMapping("/delete/{id}")
-    public String deleteStudent(@PathVariable("id") int id, RedirectAttributes redirectAttributes) {
+    public String deleteEmployee(@PathVariable("id") int id, RedirectAttributes redirectAttributes) {
         employeeRepository.deleteById(id);
 
-        return "redirect:/students";
+        return "redirect:/employees";
     }
 
     @GetMapping("/search")
-    public String searchStudents(@RequestParam("keyword") String keyword, Model model) {
+    public String searchEmployees(@RequestParam("keyword") String keyword, Model model) {
         List<Employee> employees = employeeRepository.findByNameContainingIgnoreCase(keyword);
-        model.addAttribute("students", employees);
-        return "student-list";
+        model.addAttribute("employees", employees);
+        return "employee-list";
     }
 }

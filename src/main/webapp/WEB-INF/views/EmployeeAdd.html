@@ -3,72 +3,57 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <head>
     <meta charset="UTF-8">
-    <title>Thêm Sinh viên</title>
+    <title>Thêm nhân viên</title>
 </head>
 <body>
 
-<h1>Thêm học viên</h1>
+<h1>Create employee</h1>
 
-<form id="studentForm" th:action="@{/employees/save}" th:object="${employee}" method="post">
+<form id="employeeForm" th:action="@{/employees/save}" th:object="${employee}" method="post">
     <table>
         <tr>
-            <th>Tên:</th>
+            <th>Employee Code</th>
+            <td>
+                <input type="number" th:field="*{practice}"
+                       placeholder="Enter code"/>
+            </td>
+        </tr>
+        <tr>
+            <th>Name</th>
             <td>
                 <input type="text" th:field="*{name}"
-                       placeholder="Ten học viên"
-                       required minlength="3" maxlength="50"
+                       placeholder="Enter name"
+                       required minlength="3" maxlength="5000"
                        pattern="^[A-Za-zÀ-ỹ\s]+$"
                        title="Tên thiểu 3 ký tự"/>
             </td>
         </tr>
 
         <tr>
-            <th>Điểm thực hành</th>
+            <th>Age</th>
             <td>
-                <input type="number" step="0.1" th:field="*{practice}"
-                       required min="0" max="10"
-                       title="Điểm phải từ 0 đến 10"/>
+                <input type="number" th:field="*{practice}"
+                       placeholder="Enter Age"/>
             </td>
         </tr>
 
         <tr>
-            <th>Điểm lý thuyết</th>
+            <th>Salary</th>
             <td>
-                <input type="number" step="0.1" th:field="*{theory}"
-                       required min="0" max="10"
-                       title="Điểm phải từ 0 đến 10"/>
-            </td>
-        </tr>
-
-
-        <tr>
-            <th>CHi tiet</th>
-            <td>
-                <textarea th:field="*{description}" rows="3"
-                          placeholder="Nhập mô tả chi tiết"
-                          maxlength="300"
-                          required
-                          title="Mô tả tối đa 300 ký tự"></textarea>
+                <textarea type="number" th:field="*{practice}"
+                          placeholder="Enter Salary"
+                          maxlength="5000"
+                ></textarea>
             </td>
         </tr>
 
         <tr>
-            <th>Đánh giá</th>
-            <td>
-                <input type="text" th:field="*{evaluate}"
-                       required
-                       maxlength="120"
-                       placeholder="Giỏi, Khá, Trung bình"/>
-            </td>
-        </tr>
-
-        <tr>
-            <th>Lớp</th>
+            <th>Department</th>
             <td>
                 <select th:field="*{clazz}" required>
-                    <option value="">-- Chọn lớp --</option>
-                    <option th:each="cls : ${classes}"
-                            th:value="${cls.class_id}"
+                    <option value="">-- Open this select menu --</option>
+                    <option th:each="cls : ${groups}"
+                            th:value="${cls.group_id}"
                             th:text="${cls.name}">
                     </option>
                 </select>
@@ -77,13 +62,13 @@
     </table>
 
     <div class="actions">
-        <button type="submit" class="btn-save">Lưu</button>
-        <button type="button" class="btn-cancel" onclick="window.location.href='/employees'">Thoát</button>
+        <button type="submit" class="btn-save">Save</button>
+        <button type="button" class="btn-cancel" onclick="window.location.href='/employees'">Exit</button>
     </div>
 </form>
 
 <script>
-    document.getElementById("studentForm").addEventListener("submit", function (event) {
+    document.getElementById("employeeForm").addEventListener("submit", function (event) {
         if (!this.checkValidity()) {
             event.preventDefault();
             Swal.fire({

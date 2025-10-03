@@ -2,34 +2,25 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>CHỉnh sửa thông tin Học viên</title>
+    <title>CHỉnh sửa thông tin nhân viên</title>
 </head>
 <body>
 
-<h1> Sửa thông tin học viên</h1>
+<h1> Update Employee</h1>
 
 <form th:action="@{/employees/save}" th:object="${employee}" method="post">
-    <input type="hidden" th:field="*{student_id}"/>
+    <input type="hidden" th:field="*{employee_id}"/>
 
-    <label for="name">Tên học viên</label>
+    <label for="name">Name</label>
     <input id="name" type="text" th:field="*{name}" required/>
 
-    <label for="practice">Điểm thực hành</label>
-    <input id="practice" type="number" step="0.1" th:field="*{practice}" required/>
+    <label for="practice">Age</label>
+    <input id="practice" type="number" th:field="*{practice}" required/>
 
-    <label for="theory">Điểm lý thuyết</label>
-    <input id="theory" type="number" step="0.1" th:field="*{theory}" required/>
+    <label for="theory">Salary</label>
+    <input id="theory" type="number" th:field="*{theory}" required/>
 
-    <label for="eval">Đánh giá</label>
-    <input id="eval" type="text" th:field="*{evaluate}"/>
-
-
-    <label for="desc">Chi tiet</label>
-    <textarea id="desc" th:field="*{description}" rows="3"
-              placeholder="Nhập mô tả chi tiết..."></textarea>
-
-
-    <label for="clazz">Lớp:</label>
+    <label for="clazz">Department</label>
     <select id="clazz" th:field="*{clazz}" required>
         <option th:each="cls : ${classes}"
                 th:value="${cls.class_id}"
@@ -39,8 +30,8 @@
     </select>
 
     <div class="actions">
-        <button type="submit">Cập nhật</button>
-        <button type="button" onclick="window.location.href='/employees'">Thoát</button>
+        <button type="submit">Save</button>
+        <button type="button" onclick="window.location.href='/employees'">Exit</button>
     </div>
 </form>
 
