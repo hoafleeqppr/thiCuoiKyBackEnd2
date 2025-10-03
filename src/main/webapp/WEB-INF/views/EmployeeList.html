@@ -11,13 +11,13 @@
 <div class="top-bar">
     <h1>Danh sách học viên</h1>
     <div class="buttons">
-        <button onclick="window.location.href='/students'">Tải lại</button>
-        <button onclick="window.location.href='/students/add'">Thêm học viên</button>
+        <button onclick="window.location.href='/employees'">Tải lại</button>
+        <button onclick="window.location.href='/employees/add'">Thêm học viên</button>
     </div>
 </div>
 
 <div class="search-form">
-    <form th:action="@{/students/search}" method="get">
+    <form th:action="@{/employees/search}" method="get">
         <input type="text" name="keyword" placeholder="Nhập tên học viên" required>
         <button type="submit">Tìm kiếm</button>
     </form>
@@ -34,16 +34,16 @@
     </tr>
     </thead>
     <tbody>
-    <tr th:each="student : ${students}">
-        <td th:text="${student.student_id}"></td>
-        <td th:text="${student.name}"></td>
-        <td th:text="${student.description}"></td>
-        <td th:text="${student.evaluate}"></td>
+    <tr th:each="employee : ${employees}">
+        <td th:text="${employee.student_id}"></td>
+        <td th:text="${employee.name}"></td>
+        <td th:text="${employee.description}"></td>
+        <td th:text="${employee.evaluate}"></td>
         <td class="actions">
-            <a th:href="@{|/students/detail/${student.student_id}|}">Xem</a>
-            <a th:href="@{|/students/edit/${student.student_id}|}"> Sửa</a>
+            <a th:href="@{|/employees/detail/${employee.student_id}|}">Xem</a>
+            <a th:href="@{|/employees/edit/${employee.student_id}|}"> Sửa</a>
             <a href="javascript:void(0)"
-               th:attr="data-url=@{|/students/delete/${student.student_id}|}"
+               th:attr="data-url=@{|/employees/delete/${employee.student_id}|}"
                onclick="confirmDelete(this)">Xóa</a>
         </td>
     </tr>

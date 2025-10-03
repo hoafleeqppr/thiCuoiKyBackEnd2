@@ -9,7 +9,7 @@
 
 <h1>Thêm học viên</h1>
 
-<form id="studentForm" th:action="@{/students/save}" th:object="${student}" method="post">
+<form id="studentForm" th:action="@{/employees/save}" th:object="${employee}" method="post">
     <table>
         <tr>
             <th>Tên:</th>
@@ -78,7 +78,7 @@
 
     <div class="actions">
         <button type="submit" class="btn-save">Lưu</button>
-        <button type="button" class="btn-cancel" onclick="window.location.href='/students'">Thoát</button>
+        <button type="button" class="btn-cancel" onclick="window.location.href='/employees'">Thoát</button>
     </div>
 </form>
 

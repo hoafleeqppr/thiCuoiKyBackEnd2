@@ -4,7 +4,7 @@ import javax.persistence.*;
 
 @Entity
 @Table(name = "students")
-public class Student {
+public class Employee {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int student_id;
@@ -18,11 +18,11 @@ public class Student {
     // mỗi student thuộc 1 class
     @ManyToOne
     @JoinColumn(name = "class_id", nullable = false)
-    private Classs clazz;
+    private Group clazz;
 
-    public Student() {}
+    public Employee() {}
 
-    public Student(int student_id, String name, double theory, double practice, String description, String evaluate, Classs clazz) {
+    public Employee(int student_id, String name, double theory, double practice, String description, String evaluate, Group clazz) {
         this.student_id = student_id;
         this.name = name;
         this.theory = theory;
@@ -80,11 +80,11 @@ public class Student {
         this.evaluate = evaluate;
     }
 
-    public Classs getClazz() {
+    public Group getClazz() {
         return clazz;
     }
 
-    public void setClazz(Classs clazz) {
+    public void setClazz(Group clazz) {
         this.clazz = clazz;
     }
 }

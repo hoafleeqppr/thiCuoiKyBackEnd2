@@ -5,7 +5,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "classes") // tên bảng
-public class Classs {
+public class Group {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int class_id;
@@ -13,11 +13,11 @@ public class Classs {
     private String name;
 
     @OneToMany(mappedBy = "clazz", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Student> students;
+    private List<Employee> employees;
 
-    public Classs() {}
+    public Group() {}
 
-    public Classs(int class_id, String name) {
+    public Group(int class_id, String name) {
         this.class_id = class_id;
         this.name = name;
     }
@@ -38,11 +38,11 @@ public class Classs {
         this.name = name;
     }
 
-    public List<Student> getStudents() {
-        return students;
+    public List<Employee> getStudents() {
+        return employees;
     }
 
-    public void setStudents(List<Student> students) {
-        this.students = students;
+    public void setStudents(List<Employee> employees) {
+        this.employees = employees;
     }
 }

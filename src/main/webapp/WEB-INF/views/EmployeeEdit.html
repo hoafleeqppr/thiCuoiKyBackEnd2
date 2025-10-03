@@ -8,7 +8,7 @@
 
 <h1> Sửa thông tin học viên</h1>
 
-<form th:action="@{/students/save}" th:object="${student}" method="post">
+<form th:action="@{/employees/save}" th:object="${employee}" method="post">
     <input type="hidden" th:field="*{student_id}"/>
 
     <label for="name">Tên học viên</label>
@@ -34,13 +34,13 @@
         <option th:each="cls : ${classes}"
                 th:value="${cls.class_id}"
                 th:text="${cls.name}"
-                th:selected="${cls.class_id == student.clazz.class_id}">
+                th:selected="${cls.class_id == employee.clazz.class_id}">
         </option>
     </select>
 
     <div class="actions">
         <button type="submit">Cập nhật</button>
-        <button type="button" onclick="window.location.href='/students'">Thoát</button>
+        <button type="button" onclick="window.location.href='/employees'">Thoát</button>
     </div>
 </form>
 

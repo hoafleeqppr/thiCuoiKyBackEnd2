@@ -8,40 +8,40 @@
 
 <h1>Chi tiết học viên</h1>
 
-<table class="student-info">
+<table class="employee-info">
     <tr>
         <th>Tên học viên</th>
-        <td th:text="${student.name}"></td>
+        <td th:text="${employee.name}"></td>
     </tr>
     <tr>
         <th>Lớp học</th>
-        <td th:text="${student.clazz.name}"></td>
+        <td th:text="${employee.clazz.name}"></td>
     </tr>
     <tr>
         <th>Điểm thực hành</th>
-        <td th:text="${student.practice}"></td>
+        <td th:text="${employee.practice}"></td>
     </tr>
     <tr>
         <th>Điểm lý thuyết</th>
-        <td th:text="${student.theory}"></td>
+        <td th:text="${employee.theory}"></td>
     </tr>
     <tr>
         <th>CHi tiết</th>
         <td>
-            <textarea rows="4" readonly th:text="${student.description}"></textarea>
+            <textarea rows="4" readonly th:text="${employee.description}"></textarea>
         </td>
     </tr>
     <tr>
         <th>Đánh giá</th>
-        <td th:text="${student.evaluate}"></td>
+        <td th:text="${employee.evaluate}"></td>
     </tr>
 </table>
 
 <div class="actions">
     <button class="btn-edit"
-            th:onclick="|window.location.href='@{/students/edit/{id}(id=${student.student_id})}'|">Sửa
+            th:onclick="|window.location.href='@{/employees/edit/{id}(id=${employee.student_id})}'|">Sửa
     </button>
-    <button class="btn-exit" onclick="window.location.href='/students'">Thoát</button>
+    <button class="btn-exit" onclick="window.location.href='/employees'">Thoát</button>
 </div>
 
 </body>
